@@ -1,84 +1,64 @@
-AI/ML & Software Developer | Exploring Generative AI, Agentic AI, LLMs, and Cloud Engineering | CSE (IoT) @ GEC Gopalganj
-<!-- Profile README for github.com/Swetanshu575 -->
+<p align="center">
+  <img src="assets/hero.svg" alt="Pixel-art animation: Swetanshu Prasad, AI/ML developer, typing at two monitors beside a window at dusk while a cat sits on the sill" width="100%">
+</p>
 
-<div align="center">
+<p align="center">
+  <a href="https://www.linkedin.com/in/swetanshu-prasad-a534a0205/"><img src="https://img.shields.io/badge/LinkedIn-Swetanshu_Prasad-6cb8ff?style=for-the-badge&labelColor=152036" alt="LinkedIn: Swetanshu Prasad"></a>
+  <a href="https://github.com/Swetanshu575?tab=repositories"><img src="https://img.shields.io/badge/Projects-See_all-ffb84d?style=for-the-badge&labelColor=152036" alt="See all projects"></a>
+</p>
 
-# Hey, I'm Swetanshu Prasad 👋
+I build AI software in Python: agents that handle paperwork, search engines, document Q&A and computer vision. I like projects where the result can be measured, and I write down what does not work yet.
 
-### AI/ML & Software Developer | Generative AI | Agentic Systems
+I work as an IT support engineer and I am always happy to talk about AI/ML engineering. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/swetanshu-prasad-a534a0205/).
 
-I build software, experiment with AI, and enjoy turning ideas into practical solutions. I'm especially interested in **LLMs, Generative AI, AI agents, and cloud-enabled applications**.
+## Selected work
 
-[![GitHub](https://img.shields.io/badge/GitHub-Swetanshu575-181717?style=for-the-badge&logo=github)](https://github.com/Swetanshu575)
+| Project | What it does | Built with |
+| --- | --- | --- |
+| **[Tax-Ready Vault](https://github.com/Swetanshu575/AI-Agent)** | An agent that finds tax documents in Gmail, classifies them with a local LLM, files them in Drive and points out what is missing | FastAPI, LangGraph, Ollama, SQLite |
+| **[Refund War Room](https://github.com/Swetanshu575/Refund-Agent-Problem-Statement-2)** | A support agent whose claims are checked by ordinary code. Correct answers rose from 4 to 12 out of 12 on its own benchmark | Python, SQL, BM25 |
+| **[Madurai Pincode Search](https://github.com/Swetanshu575/Madurai-Pincode-Search)** | A filtered vector search engine written from scratch. It finds every match for rare filters, where filtering afterwards finds 21% | NumPy, scikit-learn |
+| **[Night Watch](https://github.com/Swetanshu575/night-watch-agents)** | A crew of agents that fixes code smells and flaky tests overnight, then opens draft pull requests | TypeScript, Omega, SonarQube |
+| **[Medha](https://github.com/Swetanshu575/medha-flagsmith)** | A Hinglish health companion with an A/B test on whether explaining the AI changes what people do, tested on simulated users | React, Gemini, Flagsmith |
+| **[TalentScout](https://github.com/Swetanshu575/Interview-Talent-Scout-chat-Bot)** | A first-round technical interview that writes questions for the candidate's stack and grades each answer | Streamlit, Groq |
 
-</div>
+<details>
+<summary><b>More projects</b></summary>
+<br>
 
----
+| Project | What it does |
+| --- | --- |
+| [Trade-GPT](https://github.com/Swetanshu575/Trade-GPT) | Interface for an AI-assisted forex system, with a simulated demo mode |
+| [AI Voice Assistant](https://github.com/Swetanshu575/Murf-coding-challange) | Chat with an assistant that answers aloud |
+| [Radiology Captioning](https://github.com/Swetanshu575/project-intel-ai) | LoRA fine-tuning of Llama 3.2 11B Vision |
+| [Chest X-ray Classifier](https://github.com/Swetanshu575/Chest_X-Ray) | Three-class image classification in PyTorch |
+| [Florence-2 Studio](https://github.com/Swetanshu575/fine-tuuning-florence-model) | Captions, object detection and OCR in one app |
+| [Breast Cancer Predictor](https://github.com/Swetanshu575/Cancer-predictor) | An interactive classifier for the Wisconsin dataset |
+| [Cybernets](https://github.com/Swetanshu575/Cybernets) | A simulation of behaviour-based cyber defence |
+| [Diwali Budget](https://github.com/Swetanshu575/Diwali-Budget-Problem-3) | A RAG system design for 100 million embeddings, with an incident review |
 
-## 👨‍💻 About Me
+</details>
 
-- 🤖 Exploring **Generative AI, LLM applications, RAG, and agentic workflows**.
-- 🧩 Interested in solving practical problems through **software engineering and AI/ML**.
-- ☁️ Learning more about **cloud technologies, Linux, deployment, and DevOps workflows**.
-- 🛠️ I learn by building, testing ideas, and improving projects through hands-on work.
-- 🤝 Open to meaningful collaborations, hackathons, and open-source contributions.
+## Skills
 
-## 🎓 Education
+<p align="center">
+  <img src="assets/skills.svg" alt="Languages: Python, SQL, C, C++, Java, TypeScript. Machine learning: PyTorch, Transformers, scikit-learn, XGBoost, LoRA and PEFT, SegFormer. LLMs and agents: LangChain, LangGraph, RAG, FAISS, ChromaDB, Ollama. Shipping: FastAPI, Streamlit, Docker, GitHub Actions, Linux, Git." width="100%">
+</p>
 
-- **B.Tech — Computer Science and Engineering (IoT)**, Government Engineering College, Gopalganj
+## Experience and education
 
-## 🧰 Tech Stack
+- **IT Support Engineer**, Akal Information Systems, June 2026 to present
+- **Research intern**, Banaras Hindu University (BHU)
+- **Intern**, ZeTheta Algorithms
+- **Intern**, Intellicuria
+- **B.Tech in Computer Science and Engineering** (IoT, Cybersecurity and Blockchain), Government Engineering College, Gopalganj, 2026
 
-### Languages
+## A year of commits
 
-![C](https://img.shields.io/badge/C-00599C?style=flat&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=mysql&logoColor=white)
+Each building is one week. More contributions make it taller and light more windows. It is redrawn every day.
 
-### AI, Development & Infrastructure
+<p align="center">
+  <img src="assets/city.svg" alt="A pixel-art city where each building shows one week of GitHub contributions" width="100%">
+</p>
 
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-102230?style=flat)
-![Generative AI](https://img.shields.io/badge/Generative%20AI-6E40C9?style=flat)
-![LLMs](https://img.shields.io/badge/LLMs-333333?style=flat)
-![AI Agents](https://img.shields.io/badge/AI%20Agents-0A7D91?style=flat)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonwebservices&logoColor=white)
-
-*This section reflects my current toolkit and areas I'm exploring; I'm continuously learning and expanding it.*
-
-## 🚀 What I'm Working Toward
-
-- Building useful **AI-powered applications** with language models and retrieval-based systems.
-- Exploring **AI agents and workflow automation** that can use tools to complete tasks.
-- Strengthening my software engineering foundations through practical projects.
-- Learning reliable ways to test, deploy, and maintain applications.
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Swetanshu575&show_icons=true&hide_border=true&rank_icon=github)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Swetanshu575&layout=compact&hide_border=true)
-
-</div>
-
-## 🤝 Let's Connect
-
-I'm interested in connecting with developers, builders, and teams working on AI, automation, and useful software products.
-
-- Explore my repositories: [github.com/Swetanshu575](https://github.com/Swetanshu575)
-- Have an idea to build together? Open an issue or start a discussion in a relevant repository.
-
----
-
-<div align="center">
-
-**Learn continuously · Build practically · Solve meaningful problems**
-
-</div>
+<sub>The artwork on this page is drawn by [a small Python script](scripts/build_profile.py).</sub>
