@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/swetanshu-prasad-a534a0205/"><img src="https://img.shields.io/badge/LinkedIn-Swetanshu_Prasad-6cb8ff?style=for-the-badge&labelColor=152036" alt="LinkedIn: Swetanshu Prasad"></a>
-  <a href="https://github.com/Swetanshu575?tab=repositories"><img src="https://img.shields.io/badge/Projects-See_all-ffb84d?style=for-the-badge&labelColor=152036" alt="See all projects"></a>
+  <a href="https://www.linkedin.com/in/swetanshu-prasad-a534a0205/"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="#selected-work"><b>Projects</b></a> &nbsp;·&nbsp; <a href="#skills"><b>Skills</b></a> &nbsp;·&nbsp; <a href="#experience-and-education"><b>Experience</b></a>
 </p>
 
 I build AI software in Python: agents that handle paperwork, search engines, document Q&A and computer vision. I like projects where the result can be measured, and I write down what does not work yet.
@@ -55,7 +54,7 @@ I work as an IT support engineer and I am always happy to talk about AI/ML engin
 
 ## A year of commits
 
-Each building is one week. More contributions make it taller and light more windows. It is redrawn every day.
+Each building is one week of public contributions. More of them make it taller and light more windows. It is redrawn every day.
 
 <p align="center">
   <img src="assets/city.svg" alt="A pixel-art city where each building shows one week of GitHub contributions" width="100%">
