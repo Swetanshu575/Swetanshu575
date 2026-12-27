@@ -228,7 +228,7 @@ def city(data: dict) -> str:
         x = 6 + offset * 5 // 7 - 8
         if day.day == 15 and x >= 2 and x + 17 < width:
             months.text(x, ground + 6, day.strftime("%b"), MUTED)
-    label = "1 CONTRIBUTION" if total == 1 else f"{total} CONTRIBUTIONS"
+    label = "1 PUBLIC CONTRIBUTION" if total == 1 else f"{total} PUBLIC CONTRIBUTIONS"
     months.text(6, 3, f"{label} IN THE LAST YEAR", PAPER)
     layers.append(months)
 
@@ -237,7 +237,7 @@ def city(data: dict) -> str:
     css = (".tw{animation:tw 3s steps(2) infinite}@keyframes tw{50%{opacity:.15}}"
            ".bl{animation:bl 5s steps(1) infinite}@keyframes bl{80%{opacity:.35}88%{opacity:1}}"
            f".car{{animation:car 16s linear infinite}}@keyframes car{{from{{transform:translateX(-8px)}}to{{transform:translateX({width}px)}}}}")
-    return document(width, 76, 4, f"{total} contributions in the last year, drawn as a city",
+    return document(width, 76, 4, f"{total} public contributions in the last year, drawn as a city",
                     "Each building is one week. Taller buildings with more lit windows had more contributions.",
                     css, "".join(layer.svg() for layer in layers))
 
