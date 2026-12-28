@@ -1,7 +1,7 @@
 """Build every SVG used on the profile README.
 
-    python scripts/build_profile.py            # redraw from data/contributions.json
-    python scripts/build_profile.py --fetch    # refresh that file from GitHub first
+    python scripts/build_profile.py            # redraw from the files in data/
+    python scripts/build_profile.py --fetch    # refresh those files from GitHub first
 
 The --fetch option needs GITHUB_TOKEN. The workflow in .github/workflows/profile.yml runs it daily.
 """
@@ -16,11 +16,14 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
+from cards import card, health, panel, picture, spoken
 from pixel import Layer, document
+from projects import CARDS, PANELS, TESTED
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS, DATA = ROOT / "assets", ROOT / "data" / "contributions.json"
+ASSETS, DATA, CI = ROOT / "assets", ROOT / "data" / "contributions.json", ROOT / "data" / "ci.json"
 USER = "Swetanshu575"
+HOME = f"https://github.com/{USER}"
 
 INK, WALL, WALL_LINE, FLOOR = "#0c1220", "#152036", "#1a2842", "#0e1626"
 PAPER, MUTED, AMBER, CORAL, MINT, SKY = "#f3ead7", "#8fa3bf", "#ffb84d", "#ff6f59", "#5fd6a8", "#6cb8ff"
@@ -283,17 +286,93 @@ def fetch() -> dict:
     return {"start": days[0]["date"], "counts": [day["contributionCount"] for day in days]}
 
 
+def get(url: str) -> bytes:
+    headers = {"User-Agent": USER}
+    if url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+        return response.read()
+
+
+def warn(message: str) -> None:
+    print(f"::warning::{message}")
+
+
+def fetch_ci(known: dict) -> dict:
+    """Latest finished test run of each repository. A repository that cannot be read keeps its last known run."""
+    result, read = {}, 0
+    for repo in TESTED:
+        try:
+            url = f"https://api.github.com/repos/{USER}/{repo}/actions/workflows/ci.yml/runs?event=push&status=completed&per_page=1"
+            runs = json.loads(get(url))["workflow_runs"]
+            read += 1
+            if runs:
+                result[repo] = {"conclusion": runs[0]["conclusion"], "finished": runs[0]["updated_at"]}
+        except (OSError, KeyError, ValueError) as error:
+            warn(f"Could not read the tests of {repo}: {error}")
+            if repo in known:
+                result[repo] = known[repo]
+    checked = date.today().isoformat() if read else known.get("checked")
+    return {**result, "checked": checked} if checked else result
+
+
+def check_numbers() -> None:
+    """Warn when a number shown on the profile is no longer in its project's own files."""
+    for p in PANELS:
+        name = p.get("proof_file", "README.md")
+        try:
+            source = get(f"https://raw.githubusercontent.com/{USER}/{p['repo']}/HEAD/{name}").decode()
+        except (OSError, ValueError) as error:
+            warn(f"Could not check the numbers of {p['title']}: {error}")
+            continue
+        missing = [text for text in p["proof"] if text not in source]
+        if missing:
+            warn(f"{p['title']}: {name} no longer contains {missing}. Update scripts/projects.py")
+        else:
+            print(f"{p['title']}: numbers match {name}")
+
+
+def write_readme() -> None:
+    """Refresh the two picture grids in README.md, between their marker comments."""
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    grids = {
+        "projects": [picture(f"{HOME}/{p['repo']}", f"cards/{p['slug']}", f"{p['name']}: {' '.join(p['text'])}. Built with {p['stack']}")
+                     for p in CARDS],
+        "performance": [picture(f"{HOME}/{p['repo']}{p['link']}", f"metrics/{p['slug']}", f"{p['title']}: {spoken(p)}") for p in PANELS]
+        + [picture(f"{HOME}?tab=repositories&type=source", "metrics/tests", "Latest test run of each of my repositories")],
+    }
+    for name, images in grids.items():
+        start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+        head, rest = text.split(start)
+        text = head + start + '\n<p align="center">\n' + "\n".join(images) + "\n</p>\n" + end + rest.split(end)[1]
+    readme.write_text(text)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true", help="refresh contribution data from GitHub")
+    parser.add_argument("--fetch", action="store_true", help="refresh the data from GitHub")
+    ci = json.loads(CI.read_text()) if CI.exists() else {}
     if parser.parse_args().fetch:
-        DATA.write_text(json.dumps(fetch()) + "\n")
+        try:
+            DATA.write_text(json.dumps(fetch()) + "\n")
+        except (OSError, KeyError, TypeError, ValueError) as error:  # keep the last good data
+            warn(f"Could not refresh contributions: {error}")
+        ci = fetch_ci(ci)
+        CI.write_text(json.dumps(ci, indent=1) + "\n")
+        check_numbers()
     data = json.loads(DATA.read_text())
-    ASSETS.mkdir(exist_ok=True)
-    for name, svg in {"hero": hero(), "city": city(data), "skills": skills()}.items():
+    art = {"hero": hero(), "city": city(data), "skills": skills()}
+    for theme in ("dark", "light"):
+        art |= {f"cards/{p['slug']}-{theme}": card(p, ci, theme) for p in CARDS}
+        art |= {f"metrics/{p['slug']}-{theme}": panel(p, theme) for p in PANELS}
+        art[f"metrics/tests-{theme}"] = health(TESTED, ci, theme)
+    for name, svg in art.items():
         path = ASSETS / f"{name}.svg"
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(svg)
         print(f"{path.relative_to(ROOT)}  {len(svg) / 1024:.0f} KB")
+    write_readme()
 
 
 if __name__ == "__main__":
